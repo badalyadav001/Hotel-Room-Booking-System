@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^4.8.0",
+    "@next/swc-win32-x64-msvc": "^16.0.1",
     "@reduxjs/toolkit": "^1.9.1",
     "antd": "^5.0.0",
     "antd-img-crop": "^4.12.2",
@@ -19,14 +20,15 @@
     "next-connect": "^0.13.0",
     "next-seo": "^5.15.0",
     "prop-types": "^15.8.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "react-icons": "^4.7.1",
     "react-multi-date-picker": "^4.1.2",
     "react-redux": "^8.0.5",
     "redux-persist": "^6.0.0",
     "redux-thunk": "^2.4.2",
     "styled-components": "^5.3.6",
+    "styled-jsx": "^5.1.7",
     "uuid": "^9.0.0"
   },
   "browser": {

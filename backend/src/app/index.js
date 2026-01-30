@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright Â©2023 â€• Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Mr. Badal Yadav
+ * @description Hotel Room Booking and Management System Software ~ Developed By Mr. Badal Yadav
+ * @copyright Â©2023 â€• Mr. Badal Yadav. All rights reserved.
  * @version v0.0.1
  *
  */

@@ -14,8 +14,9 @@ import { getSessionToken, removeSessionAndLogoutUser } from './authentication';
 const { publicRuntimeConfig } = getConfig();
 
 const ApiService = axios.create({
-  baseURL: publicRuntimeConfig.API_BASE_URL
+  baseURL: process.env.API_BASE_URL
 });
+
 
 /**
  * Interceptor for all requests

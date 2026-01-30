@@ -1,70 +1,35 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Mr. Badal Yadav
+ * @description Hotel Room Booking and Management System Software ~ Developed By Mr. Badal Yadav
+ * @copyright ©2025 ― Mr. Badal Yadav. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import { Empty, Result, Skeleton } from 'antd';
-import axios from 'axios';
-import getConfig from 'next/config';
-import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
-import Banner from '../../components/home/Banner';
-import Hero from '../../components/home/Hero';
-import MainLayout from '../../components/layout';
-import RoomFilter from '../../components/rooms/RoomsFilter';
-import RoomList from '../../components/rooms/RoomsList';
+import React from "react";
+import axios from "axios";
+import getConfig from "next/config";
+import { Empty, Result, Skeleton } from "antd";
+import MainLayout from "../../components/layout";
+import RoomsList from "../../components/rooms/RoomsList";
 
 const { publicRuntimeConfig } = getConfig();
 
-function Rooms(props) {
-  const [ourRooms, setOurRooms] = useState([]);
-  const [ourFilteredRooms, setOurFilteredRooms] = useState([]);
-
-  // if props rooms exists to setOurRooms
-  useEffect(() => {
-    if (props?.rooms) {
-      setOurRooms(props?.rooms?.data?.rows);
-      setOurFilteredRooms(props?.rooms?.data?.rows);
-    }
-  }, [props]);
-
+function RoomsPage({ rooms, error }) {
   return (
-    <MainLayout title='Beach Resort ― Rooms'>
-      <Hero hero='roomsHero'>
-        <Banner title='our rooms'>
-          <Link className='btn-primary' href='/'>
-            return home
-          </Link>
-        </Banner>
-      </Hero>
-
-      {/* featured rooms */}
-      <Skeleton loading={!props?.rooms && !props?.error} paragraph={{ rows: 10 }} active>
-        {props?.rooms?.data?.rows?.length === 0 ? (
-          <Empty
-            className='mt-10'
-            description={(<span>Sorry! Any data was not found.</span>)}
-          />
-        ) : props?.error ? (
+    <MainLayout title="Beach Resort ― Rooms">
+      <Skeleton loading={!rooms && !error} paragraph={{ rows: 5 }} active>
+        {error ? (
           <Result
-            title='Failed to fetch'
-            subTitle={props?.error?.message || 'Sorry! Something went wrong. App server error'}
-            status='error'
+            status="error"
+            title="Failed to fetch rooms"
+            subTitle={error || "Something went wrong fetching rooms data."}
           />
+        ) : rooms?.data?.rows?.length === 0 ? (
+          <Empty description="No rooms found." />
         ) : (
-          <>
-            <RoomFilter
-              ourRooms={ourRooms}
-              setOurFilteredRooms={setOurFilteredRooms}
-            />
-            <RoomList
-              rooms={ourFilteredRooms}
-            />
-          </>
+          <RoomsList rooms={rooms?.data?.rows} />
         )}
       </Skeleton>
     </MainLayout>
@@ -73,24 +38,30 @@ function Rooms(props) {
 
 export async function getServerSideProps() {
   try {
-    // Fetch data from the server-side API
-    const response = await axios.get(`${publicRuntimeConfig.API_BASE_URL}/api/v1/all-rooms-list`);
-    const rooms = response?.data?.result;
+    const response = await axios.get(`${publicRuntimeConfig.API_BASE_URL}/all-rooms-list`);
+
+    const rooms = response?.data?.result || null;
 
     return {
       props: {
         rooms,
-        error: null
-      }
+        error: null,
+      },
     };
   } catch (err) {
+    let safeError =
+      err?.response?.data?.message ||
+      err?.message ||
+      "Failed to load rooms.";
+    if (safeError === undefined) safeError = null;
+
     return {
       props: {
         rooms: null,
-        error: err?.data
-      }
+        error: safeError,
+      },
     };
   }
 }
 
-export default Rooms;
+export default RoomsPage; // ✅ Must exist
